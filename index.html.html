@@ -1,0 +1,378 @@
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Halal Calisthenics 115kg → 95kg</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <style>
+    :root {
+      --bg: #0f172a;
+      --card: #111827;
+      --accent: #f97316;
+      --text: #e2e8f0;
+      --muted: #94a3b8;
+      --radius: 14px;
+    }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: radial-gradient(circle at top, #1f2937 0%, #020617 50%, #000 100%);
+      color: var(--text);
+      min-height: 100vh;
+    }
+    header {
+      padding: 1.3rem 1rem 0.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    h1 {
+      font-size: 1.3rem;
+      margin: 0;
+    }
+    .container {
+      padding: 0 1rem 5rem;
+      max-width: 900px;
+      margin: 0 auto;
+    }
+    .tabs {
+      display: flex;
+      gap: 0.5rem;
+      margin-bottom: 1rem;
+      overflow-x: auto;
+    }
+    .tab {
+      background: rgba(255,255,255,.03);
+      border: 1px solid rgba(255,255,255,.03);
+      padding: .45rem .85rem;
+      border-radius: 999px;
+      font-size: .78rem;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: .15s;
+    }
+    .tab.active {
+      background: var(--accent);
+      color: #0f172a;
+      font-weight: 600;
+      border: none;
+    }
+    .card {
+      background: rgba(15,23,42,.6);
+      border: 1px solid rgba(148,163,184,.12);
+      border-radius: var(--radius);
+      padding: 1rem 1rem 1.1rem;
+      margin-bottom: 1rem;
+      backdrop-filter: blur(10px);
+    }
+    .badge {
+      background: rgba(249,115,22,.15);
+      color: #fed7aa;
+      font-size: .65rem;
+      padding: .2rem .5rem;
+      border-radius: 999px;
+    }
+    .section-title {
+      font-weight: 600;
+      margin-bottom: .5rem;
+      display: flex;
+      align-items: center;
+      gap: .5rem;
+    }
+    ul {
+      padding-left: 1.1rem;
+      margin: .3rem 0 .2rem;
+    }
+    li {
+      margin-bottom: .4rem;
+    }
+    .workout-list li strong {
+      color: #fff;
+    }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: .6rem;
+    }
+    label {
+      font-size: .7rem;
+      color: var(--muted);
+      display: block;
+      margin-bottom: .2rem;
+    }
+    input, select, textarea {
+      width: 100%;
+      background: rgba(15,23,42,.1);
+      border: 1px solid rgba(148,163,184,.15);
+      border-radius: .6rem;
+      padding: .4rem .5rem;
+      color: #fff;
+      font-size: .8rem;
+    }
+    button {
+      background: var(--accent);
+      border: none;
+      border-radius: .6rem;
+      padding: .4rem .7rem;
+      color: #0f172a;
+      font-weight: 600;
+      cursor: pointer;
+      font-size: .78rem;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: .4rem;
+    }
+    th, td {
+      text-align: left;
+      padding: .4rem .3rem;
+      font-size: .7rem;
+      border-bottom: 1px solid rgba(148,163,184,.12);
+    }
+    .muted {
+      color: var(--muted);
+      font-size: .68rem;
+    }
+    .hidden { display: none; }
+    footer {
+      position: fixed;
+      bottom: .4rem;
+      left: 0;
+      right: 0;
+      text-align: center;
+      font-size: .65rem;
+      color: #475569;
+    }
+    @media (min-width: 700px) {
+      header { padding: 1.5rem 0 1rem; }
+      .container { padding: 0 0 4rem; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div>
+      <h1>Halal Calisthenics</h1>
+      <p class="muted">115kg → 95kg • 12 Weeks • Sleeper build</p>
+    </div>
+  </header>
+
+  <div class="container">
+    <!-- Tabs -->
+    <div class="tabs">
+      <div class="tab active" data-tab="today">Today</div>
+      <div class="tab" data-tab="plan">12-Week Plan</div>
+      <div class="tab" data-tab="nutrition">Halal Meals</div>
+      <div class="tab" data-tab="weight">Weight Tracker</div>
+    </div>
+
+    <!-- TODAY TAB -->
+    <div id="today" class="tab-content">
+      <div class="card">
+        <div class="section-title">
+          Today’s Workout <span class="badge" id="todayLabel"></span>
+        </div>
+        <ul class="workout-list" id="todayWorkout"></ul>
+        <p class="muted">Tip: 60–90 sec rest • finish with 10 min walk.</p>
+      </div>
+      <div class="card">
+        <div class="section-title">Quick Notes</div>
+        <textarea id="notes" rows="3" placeholder="How was today? Energy, pump, difficulty..."></textarea>
+      </div>
+    </div>
+
+    <!-- PLAN TAB -->
+    <div id="plan" class="tab-content hidden">
+      <div class="card">
+        <div class="section-title">Phase 1 (Weeks 1–4) – Foundation</div>
+        <ul>
+          <li>Push-ups 12–15</li>
+          <li>Bodyweight squats 20</li>
+          <li>Plank 45s</li>
+          <li>Inverted rows 10</li>
+          <li>Mountain climbers 30s</li>
+          <li>Side plank 30s/side</li>
+        </ul>
+      </div>
+      <div class="card">
+        <div class="section-title">Phase 2 (Weeks 5–8) – Strength</div>
+        <p class="muted">Alternate A / B</p>
+        <p><strong>Workout A (Upper):</strong> Pull-ups, Dips, Pike push-ups, Plank-to-push-up, Hanging knees</p>
+        <p><strong>Workout B (Lower):</strong> Jump squats, Bulgarian split squats, Glute bridge, Calf raises, Leg raises</p>
+      </div>
+      <div class="card">
+        <div class="section-title">Phase 3 (Weeks 9–12) – Aesthetics</div>
+        <p>Push / Pull / Legs / Core / Mobility rotation</p>
+        <p class="muted">Goal: wide shoulders, tight waist, visible core.</p>
+      </div>
+    </div>
+
+    <!-- NUTRITION TAB -->
+    <div id="nutrition" class="tab-content hidden">
+      <div class="card">
+        <div class="section-title">Daily Target</div>
+        <p class="muted">Calories: 2400–2600 • Protein: 180–200g • Carbs: 150–200g • Fats: 70–80g</p>
+      </div>
+      <div class="card">
+        <div class="section-title">Halal Meal Day (No Fish)</div>
+        <ul>
+          <li><strong>Breakfast:</strong> 3 eggs (boiled or omelet) + oats with dates + peanut/almond butter + green tea</li>
+          <li><strong>Snack:</strong> Halal whey / plant protein + banana</li>
+          <li><strong>Lunch:</strong> Grilled chicken breast + rice + mixed veggies + olive oil</li>
+          <li><strong>Snack:</strong> Almonds / walnuts + 1 apple</li>
+          <li><strong>Dinner:</strong> Lean beef or chicken thighs + sweet potato + salad</li>
+          <li><strong>Before bed:</strong> Greek yogurt / laban + 1 tbsp peanut butter</li>
+        </ul>
+      </div>
+      <div class="card">
+        <div class="section-title">Allowed Proteins</div>
+        <p class="muted">Chicken, turkey, beef, lamb, eggs, halal whey, plant protein, lentils, beans.</p>
+      </div>
+    </div>
+
+    <!-- WEIGHT TAB -->
+    <div id="weight" class="tab-content hidden">
+      <div class="card">
+        <div class="section-title">Track Weight (Target: 95 kg)</div>
+        <div class="grid-2">
+          <div>
+            <label for="dayInput">Day / Week</label>
+            <input id="dayInput" type="text" placeholder="Week 1 / 2025-10-30" />
+          </div>
+          <div>
+            <label for="weightInput">Weight (kg)</label>
+            <input id="weightInput" type="number" step="0.1" placeholder="e.g. 114.2" />
+          </div>
+        </div>
+        <div style="margin-top:.6rem;">
+          <button id="addWeight">Save</button>
+        </div>
+        <table id="weightTable">
+          <thead>
+            <tr><th>Day</th><th>Weight (kg)</th></tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+        <p class="muted" id="targetMsg"></p>
+      </div>
+    </div>
+  </div>
+
+  <footer>Halal Calisthenics • Save this page to home screen for quick access 📱</footer>
+
+  <script>
+    // ---- Tabs ----
+    const tabs = document.querySelectorAll(".tab");
+    const contents = document.querySelectorAll(".tab-content");
+    tabs.forEach(tab => {
+      tab.addEventListener("click", () => {
+        tabs.forEach(t => t.classList.remove("active"));
+        tab.classList.add("active");
+        contents.forEach(c => c.classList.add("hidden"));
+        document.getElementById(tab.dataset.tab).classList.remove("hidden");
+      });
+    });
+
+    // ---- Today's workout logic ----
+    const workouts = {
+      "Sunday": { label: "Mobility / Light", items: [
+        "15–20 min stretch (hips, shoulders)",
+        "Walk 30–40 min",
+        "Optional: light core 2x"
+      ] },
+      "Monday": { label: "Push", items: [
+        "Dips or bench dips – 4 x 10–12",
+        "Push-ups – 4 x 15",
+        "Pike push-ups – 3 x 10–12",
+        "Plank – 3 x 45s"
+      ] },
+      "Tuesday": { label: "Pull", items: [
+        "Pull-ups / assisted – 5 x max",
+        "Inverted rows – 4 x 12",
+        "Banded biceps – 3 x 15",
+        "Hanging knee raises – 3 x 15"
+      ] },
+      "Wednesday": { label: "Legs", items: [
+        "Bodyweight squats – 4 x 20",
+        "Bulgarian split squats – 3 x 10/leg",
+        "Glute bridge – 4 x 15",
+        "Calf raises – 3 x 20"
+      ] },
+      "Thursday": { label: "Core + Conditioning", items: [
+        "Hanging leg raises – 4 x 12–15",
+        "Side plank – 3 x 30s/side",
+        "Mountain climbers – 3 x 30s",
+        "10–15 min brisk walk"
+      ] },
+      "Friday": { label: "Push (Volume)", items: [
+        "Incline push-ups – 4 x 15–20",
+        "Dips – 4 x 10",
+        "Shoulder taps – 3 x 20",
+        "Plank-to-push-up – 3 x 10"
+      ] },
+      "Saturday": { label: "Pull / Back", items: [
+        "Pull-ups – 5 x max",
+        "Australian rows – 4 x 12",
+        "Reverse snow angels – 3 x 12",
+        "Farmer carry (house stuff) – 3 x 30s"
+      ] },
+    };
+
+    const today = new Date().toLocaleDateString("en-US", { weekday: "long" });
+    const workout = workouts[today] || workouts["Monday"];
+    document.getElementById("todayLabel").textContent = today + " • " + workout.label;
+    const list = document.getElementById("todayWorkout");
+    workout.items.forEach(item => {
+      const li = document.createElement("li");
+      li.innerHTML = item;
+      list.appendChild(li);
+    });
+
+    // ---- Notes storage ----
+    const notesEl = document.getElementById("notes");
+    notesEl.value = localStorage.getItem("halal_notes") || "";
+    notesEl.addEventListener("input", () => {
+      localStorage.setItem("halal_notes", notesEl.value);
+    });
+
+    // ---- Weight tracker ----
+    const weightTableBody = document.querySelector("#weightTable tbody");
+    const weightData = JSON.parse(localStorage.getItem("halal_weights") || "[]");
+
+    function renderWeights() {
+      weightTableBody.innerHTML = "";
+      weightData.forEach(row => {
+        const tr = document.createElement("tr");
+        tr.innerHTML = `<td>${row.day}</td><td>${row.weight}</td>`;
+        weightTableBody.appendChild(tr);
+      });
+      // show current and goal
+      const targetMsg = document.getElementById("targetMsg");
+      if (weightData.length) {
+        const current = weightData[weightData.length - 1].weight;
+        const diff = (current - 95).toFixed(1);
+        targetMsg.textContent = diff > 0
+          ? `You are ${diff} kg above target. Keep deficit and steps.`
+          : `You reached or passed 95 kg. Maintain and tighten waist.`;
+      } else {
+        targetMsg.textContent = "Log your first weight to track progress toward 95 kg.";
+      }
+    }
+    renderWeights();
+
+    document.getElementById("addWeight").addEventListener("click", () => {
+      const day = document.getElementById("dayInput").value.trim();
+      const weight = parseFloat(document.getElementById("weightInput").value.trim());
+      if (!day || isNaN(weight)) return;
+      weightData.push({ day, weight });
+      localStorage.setItem("halal_weights", JSON.stringify(weightData));
+      document.getElementById("dayInput").value = "";
+      document.getElementById("weightInput").value = "";
+      renderWeights();
+    });
+  </script>
+</body>
+</html>
